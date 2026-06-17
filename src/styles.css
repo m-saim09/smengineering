@@ -1,0 +1,193 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+ * SME — Shahid & Maqbool Engineering Services
+ * Premium industrial engineering design system
+ * Primary: Deep Navy #0B1F3A | Accent: Electric Blue #0099FF
+ * Luxury: Gold #D4AF37 | Steel Gray #5A6772
+ * ============================================================ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-steel: var(--steel);
+  --color-electric: var(--electric);
+  --color-gold: var(--gold);
+  --color-surface: var(--surface);
+
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand palette */
+  --navy-deep: oklch(0.18 0.05 260);          /* #0B1F3A deep navy */
+  --navy: oklch(0.26 0.07 260);                /* lighter navy */
+  --steel: oklch(0.50 0.02 250);               /* #5A6772 */
+  --electric: oklch(0.66 0.20 245);            /* #0099FF */
+  --gold: oklch(0.78 0.13 85);                 /* #D4AF37 */
+  --surface: oklch(0.975 0.005 250);           /* light gray */
+
+  --background: oklch(1 0 0);
+  --foreground: var(--navy-deep);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--navy-deep);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--navy-deep);
+  --primary: var(--navy-deep);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: var(--surface);
+  --secondary-foreground: var(--navy-deep);
+  --muted: oklch(0.96 0.005 250);
+  --muted-foreground: var(--steel);
+  --accent: var(--electric);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.92 0.01 250);
+  --input: oklch(0.92 0.01 250);
+  --ring: var(--electric);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+}
+
+/* ===== Reusable visual utilities ===== */
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 80rem;
+  @media (min-width: 768px) { padding-inline: 2rem; }
+}
+
+@utility gradient-navy {
+  background-image: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, oklch(0.32 0.09 250) 100%);
+}
+
+@utility gradient-electric {
+  background-image: linear-gradient(135deg, var(--electric) 0%, oklch(0.72 0.18 230) 100%);
+}
+
+@utility gradient-gold {
+  background-image: linear-gradient(135deg, var(--gold) 0%, oklch(0.86 0.12 90) 100%);
+}
+
+@utility text-gradient-gold {
+  background-image: linear-gradient(135deg, var(--gold) 0%, oklch(0.88 0.12 90) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glass-nav {
+  background-color: color-mix(in oklab, white 75%, transparent);
+  backdrop-filter: saturate(140%) blur(16px);
+  -webkit-backdrop-filter: saturate(140%) blur(16px);
+  border-bottom: 1px solid color-mix(in oklab, var(--navy-deep) 8%, transparent);
+}
+
+@utility glass-nav-dark {
+  background-color: color-mix(in oklab, oklch(0.18 0.05 260) 78%, transparent);
+  backdrop-filter: saturate(140%) blur(16px);
+  -webkit-backdrop-filter: saturate(140%) blur(16px);
+  border-bottom: 1px solid color-mix(in oklab, white 8%, transparent);
+}
+
+@utility shadow-elevated {
+  box-shadow:
+    0 1px 2px color-mix(in oklab, var(--navy-deep) 8%, transparent),
+    0 12px 40px -12px color-mix(in oklab, var(--navy-deep) 25%, transparent);
+}
+
+@utility shadow-glow-electric {
+  box-shadow: 0 10px 30px -10px color-mix(in oklab, var(--electric) 60%, transparent);
+}
+
+@utility grid-blueprint {
+  background-image:
+    linear-gradient(color-mix(in oklab, white 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, white 8%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Reveal on scroll (set by IntersectionObserver) */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* Ken Burns */
+@keyframes kenburns {
+  0% { transform: scale(1.05) translate(0,0); }
+  100% { transform: scale(1.18) translate(-2%, -2%); }
+}
+@utility animate-kenburns {
+  animation: kenburns 20s ease-in-out infinite alternate;
+}
+
+/* Subtle pulse for accent dot */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .55; transform: scale(.85); }
+}
+@utility animate-pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
